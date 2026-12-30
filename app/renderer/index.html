@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<title>Win DJ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="waves" aria-label="Scrolling waveforms">
+  <canvas id="wave0"></canvas><canvas id="wave1"></canvas>
+</section>
+<main id="booth">
+  <section class="deck" id="deck0" data-deck="0" aria-label="Left deck"></section>
+  <section id="mixer" aria-label="Mixer">
+    <div class="strips">
+      <div class="strip" data-deck="0"></div>
+      <div class="master">
+        <div class="knob" id="volume" data-label="Volume"></div>
+        <canvas id="meter" width="34" height="96" aria-hidden="true"></canvas>
+        <button id="record" class="btn" title="Record the mix to a WAV file in your Music folder">Record</button>
+      </div>
+      <div class="strip" data-deck="1"></div>
+    </div>
+    <div class="xf"><input id="xfader" type="range" min="-1" max="1" step="0.005" value="-1" aria-label="Crossfader"><canvas id="xfadeTrack" aria-hidden="true"></canvas></div>
+    <div class="mixpanel">
+      <button id="mix" class="btn big" title="Beat-match the other deck and mix into it (M)">Mix now</button>
+      <label class="field"><span>Style</span><select id="style">
+        <option value="smart">Pick for me</option><option value="blend">Bass swap blend</option><option value="crossfade">Crossfade</option>
+        <option value="fade">Fade out, fade in</option><option value="filter">Filter sweep</option><option value="echo">Echo out</option>
+        <option value="stems">Swap by stems</option><option value="cut">Cut on the beat</option></select></label>
+      <label class="field"><span>Length</span><select id="bars"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option><option value="8" selected>8 bars</option><option value="16">16 bars</option><option value="32">32 bars</option></select></label>
+      <button id="auto" class="btn" aria-pressed="false" title="Keep mixing on its own: Up next first, then the best match from your library">Auto-mix</button>
+    </div>
+    <p id="mixnote" role="status"></p>
+  </section>
+  <section class="deck" id="deck1" data-deck="1" aria-label="Right deck"></section>
+</main>
+<section id="library" aria-label="Library">
+  <header>
+    <h2>Library</h2><input id="search" type="search" placeholder="Search title, artist, BPM or key" aria-label="Search library">
+    <span id="count"></span><span id="busy" role="status"></span><span class="grow"></span>
+    <button id="openSettings" class="btn">Settings</button><button id="addFolder" class="btn">Add folder</button><button id="addFiles" class="btn hot">Add files</button>
+  </header>
+  <div class="cols">
+    <div class="tablewrap"><table><thead><tr>
+      <th class="load">Load</th><th data-sort="title"><button>Title</button></th><th data-sort="artist"><button>Artist</button></th><th data-sort="bpm" class="num"><button>BPM</button></th>
+      <th data-sort="camelot"><button>Key</button></th><th data-sort="duration" class="num"><button>Length</button></th><th data-sort="stem"><button>Stems</button></th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <div id="empty"><strong>Drop songs here</strong><span>MP3, WAV, FLAC, AAC/M4A, OGG, Opus and AIFF. BPM and beats are worked out as you add them.</span></div>
+    </div>
+    <aside id="queue" aria-label="Up next"><h3>Up next</h3><ol id="qlist"></ol><p id="qhint">Use + on a song to line it up for Auto-mix.</p></aside>
+  </div>
+</section>
+<div id="stembar" hidden role="alert"><span id="stemtext"></span><button id="stemget" class="btn hot">Download</button><button id="stemno" class="btn">Not now</button></div>
+<dialog id="settings" aria-labelledby="setTitle">
+  <header><h2 id="setTitle">Settings</h2><button id="closeSettings" class="btn">Close</button></header>
+  <div class="setbody">
+    <h3 class="big">Stems</h3>
+    <label class="check"><input type="checkbox" id="autoStems"> Split songs into stems as I add them</label><p id="stemdisk" class="hint"></p>
+    <h3 class="big">Points</h3>
+    <label class="check"><input type="checkbox" id="pointLead"> Start just before a point when the song is already playing</label><p class="hint">The jump keeps the beat going, so you hear up to one beat before the point. When this is off, playback always starts exactly on the point.</p>
+    <div class="keyhead"><h3 class="big">Keyboard shortcuts</h3><button id="resetKeys" class="btn">Reset all</button></div>
+    <p class="hint">Click a deck to select it, then press a key. To change a shortcut, click it here and press the new key.</p>
+    <div id="keylist"></div>
+  </div>
+  <p id="keynote" role="status"></p>
+</dialog>
+<div id="toast" role="status"></div>
+<div id="drop" hidden>Drop to add to your library</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

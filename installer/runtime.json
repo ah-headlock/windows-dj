@@ -1,0 +1,30 @@
+{
+  "electron": {
+    "label": "app runtime (Electron)",
+    "version": "45.8.2",
+    "algorithm": "SHA256",
+    "url": "https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip",
+    "hash": "995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3"
+  },
+  "onnx": {
+    "label": "stem engine (ONNX Runtime)",
+    "version": "1.31.1",
+    "algorithm": "SHA512",
+    "url": "https://registry.npmjs.org/onnxruntime-node/-/onnxruntime-node-1.31.1.tgz",
+    "hash": "8a39d28216c31d559a4369c33e655c70f9421c8f241f5331d5a2786bfab344fd7a6c1715b3813712a6502990a48569dba8dd6db905b16a08a616d0e96cf61843"
+  },
+  "node": {
+    "label": "stem runner (Node.js)",
+    "version": "26.15.1",
+    "algorithm": "SHA256",
+    "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip",
+    "hash": "d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e"
+  },
+  "vc": {
+    "label": "Visual C++ runtime",
+    "version": "14.51.36231",
+    "algorithm": "SHA256",
+    "url": "https://files.pythonhosted.org/packages/c2/6e/7ba5696e9d8c1bcb01352f06e441497c308e84f75aba598400646ab31ca7/msvc_runtime-14.51.36231-cp313-cp313-win_amd64.whl",
+    "hash": "f3c3ac4f733a774f6ae209567e533bfde6f72dc1c10977733bfe09ce01e5b624"
+  }
+}
